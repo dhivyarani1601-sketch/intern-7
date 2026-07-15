@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air Quality Monitoring</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#0d47a1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.dashboard{
+    width:380px;
+    background:#fff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+h2{
+    text-align:center;
+    color:#0d47a1;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#f5f5f5;
+    padding:15px;
+    margin:10px 0;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    font-size:18px;
+}
+
+.status{
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    color:#fff;
+    font-size:20px;
+    font-weight:bold;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    border:none;
+    border-radius:8px;
+    background:#1976D2;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1565C0;
+}
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <h2>🌫 Air Quality Monitoring</h2>
+
+    <div class="card">
+        <span>Gas Sensor</span>
+        <span id="gasValue">320 ppm</span>
+    </div>
+
+    <div class="card">
+        <span>Air Quality Index</span>
+        <span id="aqiValue">Good</span>
+    </div>
+
+    <div class="status" id="statusBox" style="background:#4CAF50;">
+        😊 Good Air Quality
+    </div>
+
+    <button onclick="updateAirQuality()">
+        Refresh Sensor
+    </button>
+
+</div>
+
+<script>
+
+function updateAirQuality(){
+
+    // Demo gas sensor value
+    let gas = Math.floor(Math.random()*1001);
+
+    document.getElementById("gasValue").innerHTML = gas + " ppm";
+
+    let quality = "";
+    let color = "";
+
+    if(gas <= 300){
+        quality = "😊 Good";
+        color = "#4CAF50";
+    }
+    else if(gas <= 600){
+        quality = "😐 Moderate";
+        color = "#FF9800";
+    }
+    else{
+        quality = "⚠ Poor";
+        color = "#F44336";
+    }
+
+    document.getElementById("aqiValue").innerHTML = quality.replace(/[^a-zA-Z ]/g,"").trim();
+
+    let box = document.getElementById("statusBox");
+    box.innerHTML = quality + " Air Quality";
+    box.style.background = color;
+}
+
+</script>
+
+</body>
+</html>
